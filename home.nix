@@ -53,6 +53,7 @@
 
       # dev packages
       # nodejs # just use pnpm as the node manager
+      gnupg
       corepack
       rustup
       cargo-nextest
