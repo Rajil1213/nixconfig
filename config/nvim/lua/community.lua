@@ -4,7 +4,7 @@ return {
   -- example of importing a plugin, comment out to use it or add your own
   -- available plugins can be found at https://github.com/AstroNvim/astrocommunity
 
-  { import = "astrocommunity.colorscheme.catppuccin" },
+  -- { import = "astrocommunity.colorscheme.catppuccin" },
   -- { import = "astrocommunity.pack.typescript" },
   -- { import = "astrocommunity.pack.python" },
   -- { import = "astrocommunity.pack.rust" },
@@ -15,11 +15,11 @@ return {
   { import = "astrocommunity.pack.toml" },
   -- { import = "astrocommunity.completion.copilot-lua-cmp" },
   -- customizations
-  {
-    "catppuccin",
-    opts = {
-      flavour = "macchiato",
-      no_italic = true,
-    },
-  },
+  -- {
+  --   "catppuccin",
+  --   opts = {
+  --     flavour = "latte",
+  --     no_italic = true,
+  --   },
+  -- },
 }

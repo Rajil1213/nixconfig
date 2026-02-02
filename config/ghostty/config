@@ -15,9 +15,9 @@ adjust-underline-position = "5%"
 unfocused-split-opacity = 0.96
 background-opacity = 0.8
 
-window-theme = "dark"
+window-theme = "light"
 # "Ayu Mirage" "Desert" "Tomorrow Night"
-theme = "kanagawabones"
+theme = "Catppuccin Latte"
 
 # MacOS-specific
 macos-option-as-alt = "left"
