@@ -47,6 +47,9 @@ fish_add_path /opt/homebrew/opt/llvm/bin
 set -gx LDFLAGS "-L/opt/homebrew/opt/llvm/lib"
 set -gx CPPFLAGS "-I/opt/homebrew/opt/llvm/include"
 
+fish_add_path /usr/local/libexec/fdbserver # foundationdb binaries
+fish_add_path $HOME/.local/bin # user binaries (like claude)
+
 $HOME/.nix-profile/bin/starship init fish | source
 $HOME/.nix-profile/bin/zoxide init --cmd cd fish | source
 pyenv init - | source
