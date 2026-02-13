@@ -39,15 +39,15 @@ layout {
         pane
     }
 
-    work-tab name="bridge" cwd="~/codebase/strata-bridge" {
+    work-tab name="bridge-main" cwd="~/codebase/strata-bridge" {
+        pane
+    }
+
+    work-tab name="bridge-wip" cwd="~/codebase/strata-bridge" {
         pane
     }
 
     work-tab name="bitcoin" cwd="~/external/rust-bitcoin" {
-        pane
-    }
-
-    work-tab name="bitvm" cwd="~/external/BitVM" {
         pane
     }
 
