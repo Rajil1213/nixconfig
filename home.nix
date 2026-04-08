@@ -32,7 +32,7 @@
       difftastic
       ripgrep
       starship
-      neofetch
+      fastfetch
 
       # tools
       pango
