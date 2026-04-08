@@ -194,12 +194,6 @@ return {
     end,
   },
   {
-    "taproot-wizards/bitcoin-script-hints.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
-    config = function() require("bitcoin-script-hints").setup() end,
-    event = { "LspAttach" },
-  },
-  {
     "rcarriga/nvim-notify",
     config = function()
       require("notify").setup {
