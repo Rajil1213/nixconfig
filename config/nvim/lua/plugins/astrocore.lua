@@ -54,7 +54,10 @@ return {
         ["<Leader>b"] = { desc = "Buffers" },
         ["<Leader>\\"] = { "<cmd>ToggleTerm direction=vertical<cr>", desc = "Open ToggleTerm vertically" },
         U = { "<cmd>redo<cr>", desc = "Redo the undone changes" },
-        ["<Leader>fg"] = { function() require("snacks").picker.grep() end, desc = "Find with grep" },
+        ["<Leader>fg"] = {
+          function() require("telescope").extensions.live_grep_args.live_grep_args() end,
+          desc = "Find with ripgrep args",
+        },
       },
       t = {
         ["<C-\\>"] = { "<C-\\><C-n>", desc = "Go to Normal Mode" },

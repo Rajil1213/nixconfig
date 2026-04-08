@@ -34,6 +34,24 @@ return {
       opts.picker.win.list.keys["<S-Tab>"] = { "list_up", mode = { "n", "x" } }
     end,
   },
+  {
+    "nvim-telescope/telescope.nvim",
+    optional = true,
+    dependencies = { "nvim-telescope/telescope-live-grep-args.nvim" },
+    opts = function(_, opts)
+      opts.extensions = opts.extensions or {}
+      opts.extensions.live_grep_args = vim.tbl_deep_extend(
+        "force",
+        opts.extensions.live_grep_args or {},
+        { auto_quoting = true }
+      )
+    end,
+    config = function(_, opts)
+      local telescope = require "telescope"
+      telescope.setup(opts)
+      telescope.load_extension "live_grep_args"
+    end,
+  },
   { "max397574/better-escape.nvim", enabled = false },
   {
     "nvim-neotest/neotest",
