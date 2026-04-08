@@ -21,13 +21,11 @@ return {
       "nvim-neotest/neotest-python",
       "marilari88/neotest-vitest",
       {
-        "folke/neodev.nvim",
+        "folke/lazydev.nvim",
+        optional = true,
         opts = function(_, opts)
           opts.library = opts.library or {}
-          if opts.library.plugins ~= true then
-            opts.library.plugins = require("astrocore").list_insert_unique(opts.library.plugins, { "neotest" })
-          end
-          opts.library.types = true
+          table.insert(opts.library, { path = "neotest", words = { "neotest" } })
         end,
       },
     },
@@ -39,9 +37,9 @@ return {
             args = { "-count=1", "-timeout=60s" },
           },
           require "neotest-rust" {
-            args = { "--no-capture", "--all-features" }
+            args = { "--no-capture", "--all-features" },
           },
-          require("neotest-python"),
+          require "neotest-python",
           require "neotest-vitest" {
             filter_dir = function(name, _rel_path, _root) return name ~= "node_modules" end,
           },
@@ -50,7 +48,7 @@ return {
         output = { open_on_run = true },
         quickfix = {
           open = function()
-            if require("lazyvim.util").has "trouble.nvim" then
+            if require("astrocore").is_available "trouble.nvim" then
               vim.cmd "Trouble quickfix"
             else
               vim.cmd "copen"
@@ -95,7 +93,7 @@ return {
     -- stylua: ignore
     keys = {
         { "<leader>tt", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run File" },
-        { "<leader>tT", function() require("neotest").run.run(vim.loop.cwd()) end, desc = "Run All Test Files" },
+        { "<leader>tT", function() require("neotest").run.run(vim.uv.cwd()) end, desc = "Run All Test Files" },
         { "<leader>tr", function() require("neotest").run.run() end, desc = "Run Nearest" },
         { "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Toggle Summary" },
         { "<leader>to", function() require("neotest").output.open({ enter = true, auto_close = true }) end, desc = "Show Output" },
@@ -191,13 +189,14 @@ return {
           },
         },
         panel = {
-          enabled = false
+          enabled = false,
         },
       }
     end,
   },
 
-  { "taproot-wizards/bitcoin-script-hints.nvim",
+  {
+    "taproot-wizards/bitcoin-script-hints.nvim",
 
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function() require("bitcoin-script-hints").setup() end,
@@ -214,5 +213,5 @@ return {
       }
     end,
     lazy = false,
-  }
+  },
 }

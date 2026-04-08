@@ -1,7 +1,7 @@
 -- This file simply bootstraps the installation of Lazy.nvim and then calls other files for execution
 -- This file doesn't necessarily need to be touched, BE CAUTIOUS editing this file and proceed at your own risk.
 local lazypath = vim.env.LAZY or vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
-if not (vim.env.LAZY or (vim.uv or vim.loop).fs_stat(lazypath)) then
+if not (vim.env.LAZY or vim.uv.fs_stat(lazypath)) then
   -- stylua: ignore
   vim.fn.system({ "git", "clone", "--filter=blob:none", "https://github.com/folke/lazy.nvim.git", "--branch=stable", lazypath })
 end
@@ -13,6 +13,16 @@ if not pcall(require, "lazy") then
   vim.api.nvim_echo({ { ("Unable to load lazy from: %s\n"):format(lazypath), "ErrorMsg" }, { "Press any key to exit...", "MoreMsg" } }, true, {})
   vim.fn.getchar()
   vim.cmd.quit()
+end
+
+if vim.fn.has "nvim-0.12" == 1 then
+  -- AstroNvim v4 still wires some handlers through the deprecated `vim.lsp.with`.
+  -- Keep the old behavior without surfacing the deprecation on every startup.
+  vim.lsp.with = function(handler, override_config)
+    return function(err, result, ctx, config)
+      return handler(err, result, ctx, vim.tbl_deep_extend("force", config or {}, override_config or {}))
+    end
+  end
 end
 
 require "lazy_setup"

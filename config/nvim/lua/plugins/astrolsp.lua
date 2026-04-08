@@ -1,5 +1,11 @@
 -- AstroLSP allows you to customize the features in AstroNvim's LSP configuration engine
 -- Configuration documentation can be found with `:h astrolsp`
+local function with_handler_opts(handler, handler_opts)
+  return function(err, result, ctx, config)
+    return handler(err, result, ctx, vim.tbl_deep_extend("force", config or {}, handler_opts))
+  end
+end
+
 ---@type LazySpec
 return {
   "AstroNvim/astrolsp",
@@ -162,14 +168,14 @@ return {
         filetypes = { "markdown" },
         root_dir = require("lspconfig").util.root_pattern "cspell.json",
       },
-      ruff_lsp = {
+      ruff = {
         filetypes = { "python" },
         settings = {
           ruff = {
             enableExperimentalFormatter = true,
-          }
-        }
-      }
+          },
+        },
+      },
     },
     -- customize how language servers are attached
     handlers = {
@@ -179,6 +185,13 @@ return {
       -- the key is the server that is being setup with `lspconfig`
       -- rust_analyzer = false, -- setting a handler to false will disable the set up of that language server
       -- pyright = function(_, opts) require("lspconfig").pyright.setup(opts) end -- or a custom handler function can be passed
+    },
+    lsp_handlers = {
+      ["textDocument/hover"] = with_handler_opts(vim.lsp.handlers.hover, { border = "rounded", silent = true }),
+      ["textDocument/signatureHelp"] = with_handler_opts(
+        vim.lsp.handlers.signature_help,
+        { border = "rounded", silent = true, focusable = false }
+      ),
     },
     -- Configure buffer local auto commands to add when attaching a language server
     autocmds = {
