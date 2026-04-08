@@ -46,3 +46,30 @@ the [config](./config) directory recursively due to a configuration defined in
 ```bash
 home-manager switch --flake </path/to/this/repo>
 ```
+
+### Updating Neovim plugins
+
+The deployed `~/.config/nvim` is managed by Home Manager, so `lazy-lock.json`
+should not be updated from the normal live Neovim instance. Use the
+[`scripts/nvim-repo.bash`](./scripts/nvim-repo.bash) helper instead:
+
+```bash
+./scripts/nvim-repo.bash
+```
+
+This launches Neovim against the repo checkout while keeping a separate
+persistent `NVIM_APPNAME` called `nvim-repo`.
+
+What the script does:
+
+1. Creates a temporary `XDG_CONFIG_HOME`.
+2. Symlinks `config/nvim` from this repo into that temporary config root as the
+   `nvim-repo` app config.
+3. Starts Neovim with `NVIM_APPNAME=nvim-repo`.
+4. Reuses your normal `~/.local/share`, `~/.local/state`, and `~/.cache` roots,
+   but under the separate `nvim-repo` appname so plugin state does not collide
+   with the deployed Home Manager-managed `nvim` instance.
+
+Use this instance to run `:Lazy update`, test changes, and update the tracked
+[`config/nvim/lazy-lock.json`](./config/nvim/lazy-lock.json). After testing,
+commit the resulting repo changes and then deploy them with Home Manager.
