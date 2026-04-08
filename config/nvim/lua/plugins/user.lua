@@ -168,6 +168,15 @@ return {
     config = function() require("trouble").setup {} end,
     event = { "User AstroFile" },
   },
+  {
+    "stevearc/aerial.nvim",
+    opts = function(_, opts)
+      -- Neovim 0.12 changed treesitter query match shapes, and current aerial
+      -- still assumes single TSNode captures in its treesitter backend.
+      -- Prefer LSP symbols until aerial updates its treesitter adapter.
+      opts.backends = { "lsp", "markdown", "man" }
+    end,
+  },
 
   {
     "zbirenbaum/copilot.lua",
