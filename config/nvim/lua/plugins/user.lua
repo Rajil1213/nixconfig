@@ -17,6 +17,21 @@ return {
         "    ██  ████  ██ ██  ██ ██  ██  ██",
         "    ██   ███   ███   ██ ██      ██",
       }, "\n")
+
+      opts.picker = opts.picker or {}
+      opts.picker.win = opts.picker.win or {}
+      opts.picker.win.input = opts.picker.win.input or {}
+      opts.picker.win.input.keys = opts.picker.win.input.keys or {}
+      opts.picker.win.list = opts.picker.win.list or {}
+      opts.picker.win.list.keys = opts.picker.win.list.keys or {}
+
+      -- AstroNvim v6 maps <Leader>ff to Snacks, not Telescope. Snacks uses
+      -- <Tab> for multi-select by default, but this setup expects <Tab> to
+      -- behave like plain list navigation.
+      opts.picker.win.input.keys["<Tab>"] = { "list_down", mode = { "i", "n" } }
+      opts.picker.win.input.keys["<S-Tab>"] = { "list_up", mode = { "i", "n" } }
+      opts.picker.win.list.keys["<Tab>"] = { "list_down", mode = { "n", "x" } }
+      opts.picker.win.list.keys["<S-Tab>"] = { "list_up", mode = { "n", "x" } }
     end,
   },
   { "max397574/better-escape.nvim", enabled = false },
