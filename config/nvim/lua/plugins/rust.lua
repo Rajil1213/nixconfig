@@ -1,5 +1,4 @@
 return {
-  { import = "astrocommunity.pack.toml" },
   {
     "Saecki/crates.nvim",
     event = { "BufRead Cargo.toml" },

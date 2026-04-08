@@ -14,10 +14,8 @@ return {
           end,
           settings = {
             basedpyright = {
-              -- Use Ruff for organizing imports
               disableOrganizeImports = true,
               analysis = {
-                -- use Ruff for all linting purposes
                 typeCheckingMode = "basic",
                 autoImportCompletions = true,
                 stubPath = vim.env.HOME .. "/typings",
@@ -42,16 +40,28 @@ return {
     },
   },
   {
-    "nvim-treesitter/nvim-treesitter",
+    "AstroNvim/astrocore",
+    optional = true,
+    opts = {
+      mappings = {
+        n = {
+          ["<Leader>lv"] = { "<Cmd>VenvSelect<CR>", desc = "Select VirtualEnv" },
+        },
+      },
+    },
+  },
+  {
+    "AstroNvim/astrocore",
     optional = true,
     opts = function(_, opts)
-      if opts.ensure_installed ~= "all" then
-        opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "python", "toml" })
+      if opts.treesitter.ensure_installed ~= "all" then
+        opts.treesitter.ensure_installed =
+          require("astrocore").list_insert_unique(opts.treesitter.ensure_installed, { "python", "toml" })
       end
     end,
   },
   {
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
     optional = true,
     opts = function(_, opts)
       opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "basedpyright", "ruff" })
@@ -63,7 +73,7 @@ return {
     opts = function(_, opts)
       opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "python" })
       if not opts.handlers then opts.handlers = {} end
-      opts.handlers.python = function() end -- make sure python doesn't get set up by mason-nvim-dap, it's being set up by nvim-dap-python
+      opts.handlers.python = function() end
     end,
   },
   {
@@ -100,7 +110,7 @@ return {
       {
         "mfussenegger/nvim-dap-python",
         dependencies = "mfussenegger/nvim-dap",
-        ft = "python", -- NOTE: ft: lazy-load on filetype
+        ft = "python",
         config = function(_, opts)
           local path = vim.fn.exepath "python"
           local debugpy = require("mason-registry").get_package "debugpy"

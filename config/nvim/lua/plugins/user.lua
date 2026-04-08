@@ -1,14 +1,25 @@
 return {
-  -- You can also add new plugins here as well:
-  -- Add plugins, the lazy syntax
-  -- "andweeb/presence.nvim",
-  -- {
-  --   "ray-x/lsp_signature.nvim",
-  --   event = "BufRead",
-  --   config = function()
-  --     require("lsp_signature").setup()
-  --   end,
-  -- },
+  {
+    "folke/snacks.nvim",
+    opts = function(_, opts)
+      opts.dashboard = opts.dashboard or {}
+      opts.dashboard.preset = opts.dashboard.preset or {}
+      opts.dashboard.preset.header = table.concat({
+        " █████  ███████ ████████ ██████   ██████",
+        "██   ██ ██         ██    ██   ██ ██    ██",
+        "███████ ███████    ██    ██████  ██    ██",
+        "██   ██      ██    ██    ██   ██ ██    ██",
+        "██   ██ ███████    ██    ██   ██  ██████",
+        "",
+        "    ███   ██ ██   ██ ██ ███   ███",
+        "    ████  ██ ██   ██ ██ ████ ████",
+        "    ██ ██ ██ ██   ██ ██ ██ ████ ██",
+        "    ██  ████  ██ ██  ██ ██  ██  ██",
+        "    ██   ███   ███   ██ ██      ██",
+      }, "\n")
+    end,
+  },
+  { "max397574/better-escape.nvim", enabled = false },
   {
     "nvim-neotest/neotest",
     ft = { "go", "rust", "python", "vitest" },
@@ -31,7 +42,6 @@ return {
     },
     opts = function()
       return {
-        -- your neotest config here
         adapters = {
           require "neotest-go" {
             args = { "-count=1", "-timeout=60s" },
@@ -58,7 +68,6 @@ return {
       }
     end,
     config = function(_, opts)
-      -- get neotest namespace (api call creates or returns namespace)
       local neotest_ns = vim.api.nvim_create_namespace "neotest"
       vim.diagnostic.config({
         virtual_lines = true,
@@ -90,16 +99,19 @@ return {
 
       require("neotest").setup(opts)
     end,
-    -- stylua: ignore
     keys = {
-        { "<leader>tt", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Run File" },
-        { "<leader>tT", function() require("neotest").run.run(vim.uv.cwd()) end, desc = "Run All Test Files" },
-        { "<leader>tr", function() require("neotest").run.run() end, desc = "Run Nearest" },
-        { "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Toggle Summary" },
-        { "<leader>to", function() require("neotest").output.open({ enter = true, auto_close = true }) end, desc = "Show Output" },
-        { "<leader>tO", function() require("neotest").output_panel.toggle() end, desc = "Toggle Output Panel" },
-        { "<leader>tS", function() require("neotest").run.stop() end, desc = "Stop" },
+      { "<leader>tt", function() require("neotest").run.run(vim.fn.expand "%") end, desc = "Run File" },
+      { "<leader>tT", function() require("neotest").run.run(vim.uv.cwd()) end, desc = "Run All Test Files" },
+      { "<leader>tr", function() require("neotest").run.run() end, desc = "Run Nearest" },
+      { "<leader>ts", function() require("neotest").summary.toggle() end, desc = "Toggle Summary" },
+      {
+        "<leader>to",
+        function() require("neotest").output.open({ enter = true, auto_close = true }) end,
+        desc = "Show Output",
       },
+      { "<leader>tO", function() require("neotest").output_panel.toggle() end, desc = "Toggle Output Panel" },
+      { "<leader>tS", function() require("neotest").run.stop() end, desc = "Stop" },
+    },
   },
   {
     "catppuccin/nvim",
@@ -107,17 +119,7 @@ return {
     opts = { integrations = { neotest = true } },
   },
   {
-    "hrsh7th/nvim-cmp",
-
-    opts = {
-      confirm_opts = {
-        select = true,
-      },
-    },
-  },
-  {
     "akinsho/toggleterm.nvim",
-
     opts = {
       size = 100,
     },
@@ -125,31 +127,23 @@ return {
   {
     "andythigpen/nvim-coverage",
     dependencies = { "nvim-lua/plenary.nvim" },
-
     config = function()
       require("coverage").setup {
         commands = true,
         highlights = {
-          -- customize highlight groups created by the plugin
-          covered = { fg = "#55CDA0" }, -- supports style, fg, bg, sp (see :h highlight-gui)
+          covered = { fg = "#55CDA0" },
           uncovered = { fg = "#F07178" },
         },
         signs = {
-          -- use your own highlight groups or text markers
           covered = { hl = "CoverageCovered", text = "▎" },
           uncovered = { hl = "CoverageUncovered", text = "▎" },
         },
         summary = {
-          -- customize the summary pop-up
-          min_coverage = 80.0, -- minimum coverage threshold (used for highlighting)
+          min_coverage = 80.0,
         },
-        lang = {
-          -- customize language specific settings
-        },
+        lang = {},
       }
     end,
-
-    -- load when LSP is attached
     event = { "LspAttach" },
     keys = {
       { "<leader>tC", "<cmd>Coverage<cr>", desc = "Show Coverage" },
@@ -158,13 +152,11 @@ return {
   },
   {
     "kylechui/nvim-surround",
-
     config = function() require("nvim-surround").setup {} end,
     event = { "User AstroFile" },
   },
   {
     "folke/trouble.nvim",
-
     config = function() require("trouble").setup {} end,
     event = { "User AstroFile" },
   },
@@ -177,10 +169,8 @@ return {
       opts.backends = { "lsp", "markdown", "man" }
     end,
   },
-
   {
     "zbirenbaum/copilot.lua",
-
     event = { "LspAttach" },
     cmd = "Copilot",
     config = function()
@@ -203,20 +193,15 @@ return {
       }
     end,
   },
-
   {
     "taproot-wizards/bitcoin-script-hints.nvim",
-
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     config = function() require("bitcoin-script-hints").setup() end,
     event = { "LspAttach" },
   },
-
-  -- setup `background-colour` for `nvim-notify` when using theme with transparent background
   {
     "rcarriga/nvim-notify",
     config = function()
-      ---@diagnostic disable-next-line: missing-fields
       require("notify").setup {
         background_colour = "#1f2335",
       }

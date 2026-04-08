@@ -2,23 +2,25 @@ local is_available = function(plugin)
   local lazy_config_avail, lazy_config = pcall(require, "lazy.core.config")
   return (lazy_config_avail and lazy_config.spec.plugins[plugin] or nil) ~= nil
 end
+
 local haskell_ft = { "haskell", "lhaskell", "cabal", "cabalproject" }
 
 local pack = {
-  { import = "astrocommunity.pack.yaml" }, -- stack.yaml
-  { import = "astrocommunity.pack.json" }, -- hls.json
+  { import = "astrocommunity.pack.yaml" },
+  { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.test.neotest" },
   {
-    "nvim-treesitter/nvim-treesitter",
+    "AstroNvim/astrocore",
     optional = true,
     opts = function(_, opts)
-      if opts.ensure_installed ~= "all" then
-        opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "haskell" })
+      if opts.treesitter.ensure_installed ~= "all" then
+        opts.treesitter.ensure_installed =
+          require("astrocore").list_insert_unique(opts.treesitter.ensure_installed, { "haskell" })
       end
     end,
   },
   {
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
     optional = true,
     opts = function(_, opts)
       opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "hls" })
@@ -74,64 +76,30 @@ local pack = {
   },
 }
 
-if vim.fn.has "nvim-0.10" == 1 then
-  -- haskell-tools v4 supports neovim v0.10+
-  table.insert(pack, {
-    "mrcjkb/haskell-tools.nvim",
-    ft = haskell_ft,
-    lazy = false,
-    dependencies = {
-      -- vim.fn.has >= nvim 0.9 removes plenary dependency
-      { "nvim-lua/plenary.nvim", optional = vim.fn.has "nvim-0.9" == 1 },
-      { "nvim-telescope/telescope.nvim", optional = true },
-      { "mfussenegger/nvim-dap", optional = true },
-      {
-        "AstroNvim/astrolsp",
-        ---@type AstroLSPOpts
-        opts = {
-          ---@diagnostic disable: missing-fields
-          handlers = { hls = false },
-        },
+table.insert(pack, {
+  "mrcjkb/haskell-tools.nvim",
+  ft = haskell_ft,
+  lazy = false,
+  dependencies = {
+    { "nvim-lua/plenary.nvim", optional = vim.fn.has "nvim-0.9" == 1 },
+    { "nvim-telescope/telescope.nvim", optional = true },
+    { "mfussenegger/nvim-dap", optional = true },
+    {
+      "AstroNvim/astrolsp",
+      ---@type AstroLSPOpts
+      opts = {
+        ---@diagnostic disable: missing-fields
+        handlers = { hls = false },
       },
     },
-    version = "^6",
-    init = function()
-      local astrolsp_avail, astrolsp = pcall(require, "astrolsp")
-      vim.g.haskell_tools = require("astrocore").extend_tbl({
-        hls = astrolsp_avail and { capabilities = astrolsp.config.capabilities, on_attach = astrolsp.on_attach } or {},
-      }, vim.g.haskell_tools)
-    end,
-  })
-else
-  -- TODO: Remove this with AstroNvim v5 when dropping Neovim v0.9 support
-  -- haskell-tools v3 is the last version that supports neovim v0.9
-  -- This is simply a copy/paste of the v3 configuration to be left alone just in case
-  -- the setup gets breaking changes and diverges.
-  table.insert(pack, {
-    "mrcjkb/haskell-tools.nvim",
-    ft = haskell_ft,
-    dependencies = {
-      -- vim.fn.has >= nvim 0.9 removes plenary dependency
-      { "nvim-lua/plenary.nvim", optional = vim.fn.has "nvim-0.9" == 1 },
-      { "nvim-telescope/telescope.nvim", optional = true },
-      { "mfussenegger/nvim-dap", optional = true },
-      {
-        "AstroNvim/astrolsp",
-        ---@type AstroLSPOpts
-        opts = {
-          ---@diagnostic disable: missing-fields
-          handlers = { hls = false },
-        },
-      },
-    },
-    version = "^3",
-    init = function()
-      local astrolsp_avail, astrolsp = pcall(require, "astrolsp")
-      vim.g.haskell_tools = require("astrocore").extend_tbl({
-        hls = astrolsp_avail and { capabilities = astrolsp.config.capabilities, on_attach = astrolsp.on_attach } or {},
-      }, vim.g.haskell_tools)
-    end,
-  })
-end
+  },
+  version = "^6",
+  init = function()
+    local astrolsp_avail, astrolsp = pcall(require, "astrolsp")
+    vim.g.haskell_tools = require("astrocore").extend_tbl({
+      hls = astrolsp_avail and { capabilities = astrolsp.config.capabilities, on_attach = astrolsp.on_attach } or {},
+    }, vim.g.haskell_tools)
+  end,
+})
 
 return pack
