@@ -38,6 +38,7 @@
       pango
       ffmpeg_7
       unrar
+      imagemagick
 
       # applications
       alacritty
