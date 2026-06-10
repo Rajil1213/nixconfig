@@ -69,6 +69,7 @@
       poetry
       pprof
       graphviz # needed for pprof
+      trivy
 
       ## manim deps
       ### using nix for python is messy
